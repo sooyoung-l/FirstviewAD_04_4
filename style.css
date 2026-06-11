@@ -1,0 +1,735 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #e8e8e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ─── 전체 컨테이너 (375×812 모바일 뷰) ─── */
+.phone-frame {
+  position: relative;
+  width: 375px;
+  height: 812px;
+  background: #fff;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ─── 배경 앱 화면 ─── */
+.bg-screen {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 상태바 */
+.bg-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 0;
+  height: 44px;
+  flex-shrink: 0;
+}
+.bg-time { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; color: #000; }
+.bg-statusbar-right { display: flex; align-items: center; }
+
+/* 탑 네비 */
+.bg-topnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px;
+  height: 44px;
+  flex-shrink: 0;
+}
+.bg-profile-row { display: flex; align-items: center; gap: 8px; }
+.bg-avatar-img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.bg-username { font-size: 16px; font-weight: 800; color: #000; letter-spacing: -0.3px; }
+.bg-topnav-icons { display: flex; gap: 13px; align-items: center; }
+
+/* ─── 상단 통합 가로 스크롤 ─── */
+.top-horizontal-container {
+  display: flex !important;
+  flex-wrap: nowrap;
+  gap: 9px;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 8px 16px 8px 16px;
+  background: #fff;
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.top-horizontal-container::-webkit-scrollbar { display: none; }
+
+/* 카드 공통 */
+.top-card {
+  flex: 0 0 auto;
+  background: #fff;
+  border: 1px solid #efefef;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 148px;
+}
+.top-card-services {
+  width: 326px;
+}
+
+.top-card-services .top-card-items {
+  padding: 0 8px 12px;
+  justify-content: flex-start;
+}
+.top-card-new {
+  width: 148px;
+  overflow: visible;
+}
+.top-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 12px 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #111;
+}
+.top-card-items {
+  display: flex;
+  justify-content: space-evenly;
+  padding: 0 0 12px 0;
+}
+.top-card-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 10px;
+  gap: 8px;
+  width: 62px;
+  min-width: 62px;
+  flex: 0 0 62px;
+  font-size: 11px;
+  color: #2a2a2a;
+  text-align: center;
+}
+.bg-service-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* New 카드 아이템 */
+.birthday-user {
+  width: 62px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+  gap: 6px;
+}
+.hat-overlay {
+  position: absolute !important;
+  top: -6px !important;
+  right: -2px !important;
+  width: 24px !important;
+  height: auto !important;
+  z-index: 999 !important;
+  pointer-events: none;
+}
+.new-label {
+  font-size: 11px;
+  color: #2a2a2a;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ─── 메인 뷰포트 (세로 스크롤) ─── */
+.main-scroll-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.main-scroll-viewport::-webkit-scrollbar { display: none; }
+
+/* 스크롤 콘텐츠 */
+.bg-content {
+  padding: 0 16px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Friends card */
+.bg-friends-card {
+  border: 1px solid #efefef;
+  border-radius: 8px;
+  overflow: visible;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.bg-friends-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #000;
+}
+.bg-friends-divider { display: none; }
+.bg-friends-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 6px 16px 6px 13px;
+  justify-content: space-between;
+}
+.bg-friends-row:last-child {
+  padding-bottom: 12px;
+}
+.bg-avatars-group {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1px;
+  background: #fff;
+}
+.bg-avatars-group img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.bg-friends-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 3px;
+  width: 207px;
+  flex-shrink: 0;
+}
+.bg-friends-name { font-size: 15px; font-weight: 600; color: #111; }
+.bg-friends-sub { font-size: 13px; color: #888; }
+.bg-friends-count {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #616161;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 피드 */
+.bg-feed-item { display: flex; flex-direction: column; gap: 0; margin-top: 0; }
+.bg-feed-item + .bg-feed-item { margin-top: 20px; }
+.bg-feed-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 8px;
+}
+.bg-feed-profile-row { display: flex; align-items: center; gap: 8px; }
+.bg-feed-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.bg-feed-name { font-size: 14px; font-weight: 600; color: #111; }
+.bg-feed-name-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.bg-feed-source {
+  font-size: 11px;
+  color: #888;
+  font-weight: 400;
+}
+.bg-add-btn {
+  background: none;
+  border: 1px solid #efefef;
+  border-radius: 14px;
+  padding: 4px 9px;
+  font-size: 12px;
+  color: #111;
+  cursor: pointer;
+}
+.bg-more-icon { width: 20px; height: 20px; display: block; flex-shrink: 0; }
+.bg-feed-card {
+  border-radius: 10px;
+  overflow: visible;
+  border: 1px solid #efefef;
+}
+.bg-unit-title {
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #111;
+  background: linear-gradient(to bottom, #f2f2f2, #fff);
+  border-radius: 10px 10px 0 0;
+}
+.bg-feed-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+/* 피드 — 본문 텍스트 (Snow Man 카드) */
+.bg-feed-body {
+  padding: 12px 16px 14px;
+  background: #fff;
+  border-top: 1px solid #efefef;
+  border-radius: 0 0 10px 10px;
+}
+.bg-feed-desc {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bg-feed-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #888;
+}
+.bg-feed-meta-right { display: flex; align-items: center; gap: 4px; }
+
+/* 피드 — Hottest clips 섹션 */
+.bg-hottest-section { margin-top: 20px; }
+.bg-hottest-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 10px;
+}
+.bg-hottest-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.bg-hottest-item {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+}
+.bg-hottest-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.bg-hottest-label {
+  position: absolute;
+  line-height: 1.3;
+  text-align: left;
+}
+
+/* UGG 첫 번째 아이템: 상단 좌측, #607E9F + 흰 아웃라인 1px, 14pt, Extra Bold */
+.bg-hottest-item:first-child .bg-hottest-label {
+  top: 12px;
+  left: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #607E9F;
+  -webkit-text-stroke: 1px #fff;
+  paint-order: stroke fill;
+  white-space: nowrap;
+  text-align: left;
+}
+
+/* 세 번째 아이템(강아지): 하단 좌측, 흰색, 17pt, Extra Bold */
+.bg-hottest-item:nth-child(3) .bg-hottest-label {
+  bottom: 10px;
+  left: 10px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+  text-align: left;
+}
+
+/* 탭바 */
+.bg-tabbar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 84px;
+  background: #fff;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  display: flex;
+  align-items: flex-start;
+  padding-top: 8px;
+  box-shadow: 0 -3px 5px rgba(0,0,0,0.05);
+  z-index: 10;
+}
+
+/* 탭바 공간 확보용 스페이서 */
+.tabbar-spacer {
+  flex-shrink: 0;
+  height: 84px;
+}
+.bg-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 9px;
+  color: #111;
+}
+.bg-tab-active { color: #111; font-weight: 600; }
+.bg-tab-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  flex-shrink: 0;
+}
+
+
+
+
+
+/* ─── Friends list collapsed header right ─── */
+.bg-friends-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bg-friends-avatars-collapsed {
+  display: flex;
+  align-items: center;
+}
+.bg-friends-avatars-collapsed img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  margin-left: -8px;
+}
+.bg-friends-avatars-collapsed img:first-child {
+  margin-left: 0;
+}
+
+/* ─── Smart Channel AD 배너 ─── */
+.smart-channel-ad {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  height: 44px;
+  border: none;
+  background: #fff;
+  overflow: hidden;
+  transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  margin-top: 10px !important;
+  margin-bottom: 16px;
+}
+
+/* ── 확장 상태 ── */
+.smart-channel-ad.is-expanded {
+  height: 76px;
+}
+
+/* 좌측 썸네일: 4모서리 모두 8px 라운드 */
+.sca-thumb {
+  position: relative;
+  width: 48px;
+  height: 32px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  z-index: 2;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.is-expanded .sca-thumb {
+  width: 90px;
+  height: 60px;
+}
+
+.sca-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 중앙 텍스트 콘텐츠 */
+.sca-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 0 0 0;
+  height: 100%;
+  overflow: hidden;
+  transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.is-expanded .sca-content {
+  padding: 0;
+}
+
+/* 타이틀 래퍼: 두 버전을 겹쳐 놓고 opacity로 전환 */
+.sca-title-wrap {
+  position: relative;
+  top: 1px;
+  height: 18px;
+  overflow: hidden;
+  transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.is-expanded .sca-title-wrap {
+  height: 40px;
+}
+
+/* 공통 타이틀 스타일 */
+.sca-title-collapsed,
+.sca-title-expanded {
+  font-family: 'Hiragino Sans', 'ヒラギノ角ゴシック', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+  color: #111;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 축소 타이틀: 12px, 1줄 */
+.sca-title-collapsed {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 1;
+}
+.is-expanded .sca-title-collapsed {
+  opacity: 0;
+}
+
+/* 확장 타이틀: 13px, 2줄 */
+.sca-title-expanded {
+  font-size: 13px;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  opacity: 0;
+}
+.is-expanded .sca-title-expanded {
+  opacity: 1;
+}
+
+.sca-line2 {
+  opacity: 0;
+  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
+}
+.is-expanded .sca-line2 {
+  opacity: 1;
+}
+
+/* 브랜드명 */
+.sca-brand {
+  font-size: 11px;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  position: relative;
+  top: -2px;
+}
+
+/* 우측 AD 배지 */
+.sca-ad-badge {
+  position: absolute;
+  top: 6px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: #888;
+  font-size: 11px;
+  white-space: nowrap;
+  padding: 1px 3px;
+  border: 1px solid #efefef;
+  border-radius: 6px;
+  background: #fff;
+  z-index: 3;
+}
+.sca-ad-badge svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  display: block;
+  vertical-align: middle;
+}
+
+/* 구 AD 브랜드 행 (하위호환 — 사용 안 함) */
+.sca-ad-info {
+  display: none;
+}
+
+/* ─── 피드 이미지 래퍼 공통 ─── */
+.bg-feed-image-wrap {
+  position: relative;
+  line-height: 0;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+  margin: -1px -1px 0 -1px; /* 카드 border 위로 올라오도록 */
+  z-index: 1;
+}
+
+/* 이미지 위에 올라오는 아웃라인 오버레이 (좌·우·상단만) */
+.bg-feed-image-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-top: 1px solid rgba(0,0,0,0.04);
+  border-left: 1px solid rgba(0,0,0,0.04);
+  border-right: 1px solid rgba(0,0,0,0.04);
+  border-radius: 10px 10px 0 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 뉴진스 메인 이미지: 3:4 세로 비율 */
+.bg-feed-image-wrap .bg-feed-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+
+/* Snow Man 이미지: 16:9 비율 복원 */
+.bg-feed-image-wrap--sm .bg-feed-image {
+  aspect-ratio: 16 / 9;
+}
+
+.nj-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 0 16px;
+  background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0) 100%);
+}
+
+/* 썸네일+텍스트 묶음: 좌우 30px 여백 */
+.nj-overlay-inner {
+  padding: 0 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* 썸네일: 4:3 가로 비율, 흰 아웃라인 */
+.nj-thumb {
+  width: 80px;
+  height: 60px;
+  border-radius: 5px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.nj-caption {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.4;
+  width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 5px rgba(0,0,0,0.7);
+}
+
+/* 뉴진스 카드: 하단 모서리 각짐 */
+.bg-feed-card--nj {
+  border-radius: 10px 10px 0 0;
+}
+
+/* ─── 피드 바디 (뉴진스용 하단 메타) ─── */
+.bg-feed-body--nj {
+  border-radius: 0 0 10px 10px;
+  border: 1px solid #efefef;
+  border-top: none;
+  margin-top: 0;
+}
+.bg-feed-body--nj .bg-feed-meta {
+  margin-top: 0;
+}
+
+/* ─── 気になる 배지 ─── */
+.kininaru-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  padding: 7px 12px 7px 8px;
+}
+
+.kininaru-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: block;
+  object-fit: contain;
+}
+
+.kininaru-count {
+  font-size: 13px;
+  font-weight: 500;
+  color: #444;
+  white-space: nowrap;
+}
+
+/* ─── Hottest clips More 버튼 ─── */
+.hottest-more-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
